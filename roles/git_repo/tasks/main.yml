@@ -1,0 +1,25 @@
+- name: Ensure git is installed
+  yum:
+    name: git
+    state: present
+
+- name: Clone HTF2025 repo
+  git:
+    repo: 'https://github.com/atlasleeuw/HTF2025.git'
+    dest: /home/ec2-user/HTF2025
+    version: main
+    update: yes
+
+- name: Fix permissions for reverse-proxy configs
+  file:
+    path: "{{ item.path }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: '/home/ec2-user/HTF2025/reverse-proxy/traefik.yml', mode: '0644' }
+    - { path: '/home/ec2-user/HTF2025/reverse-proxy/dynamic.yml', mode: '0644' }
+
+- name: Ensure acme.json exists and has correct permissions
+  file:
+    path: /home/ec2-user/HTF2025/reverse-proxy/acme.json
+    state: touch
+    mode: '0600'

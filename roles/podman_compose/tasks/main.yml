@@ -1,0 +1,13 @@
+- name: Install pip
+  yum:
+    name: python3-pip
+    state: present
+
+- name: Install podman-compose
+  pip:
+    name: podman-compose
+
+- name: Start containers via podman-compose
+  command: podman compose up -d
+  args:
+    chdir: /home/ec2-user/HTF2025

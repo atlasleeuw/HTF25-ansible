@@ -1,0 +1,22 @@
+- name: Update, upgrade, and install Podman on Fedora
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update all packages
+      dnf:
+        name: '*'
+        state: latest
+        update_cache: yes
+    - name: Installeer Podman
+      ansible.builtin.dnf:
+        name: podman
+        state: present
+    - name: Verify Podman installation
+      ansible.builtin.command: podman --version
+      register: podman_version
+      changed_when: false
+
+    - name: Show Podman version
+      ansible.builtin.debug:
+        msg: "Podman version installed: {{ podman_version.stdout }}"
+

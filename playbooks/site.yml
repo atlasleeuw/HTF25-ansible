@@ -1,0 +1,21 @@
+- hosts: webservers
+  become: yes
+  roles:
+    - users
+    - sysctl
+    - firewall
+
+- hosts: webservers
+  become: yes
+  tasks:
+    - name: Pull repo met frontend & traefik
+      git:
+        repo: 'git@github.com:atlasleeuw/HTF2025.git'
+        dest: /home/ec2-user/HTF2025
+        version: main
+        update: yes
+
+    - name: Start containers via podman-compose
+      command: podman compose up -d
+      args:
+        chdir: /home/ec2-user/HTF2025

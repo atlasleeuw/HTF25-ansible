@@ -1,0 +1,6 @@
+- name: Verifieer of de ec2-user wel bestaat
+  user:
+    name: ec2-user
+    shell: /bin/bash
+    create_home: yes
+    groups: wheel

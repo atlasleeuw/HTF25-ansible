@@ -1,0 +1,6 @@
+- name: Set unprivileged ports for rootless Podman
+  sysctl:
+    name: net.ipv4.ip_unprivileged_port_start
+    value: 80
+    state: present
+    reload: yes

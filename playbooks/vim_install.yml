@@ -1,0 +1,8 @@
+- name: setup for the htf
+  become: true
+  hosts: all
+  tasks:
+  - name: install dnf
+    dnf:
+      name: vim
+

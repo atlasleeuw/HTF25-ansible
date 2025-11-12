@@ -1,0 +1,23 @@
+- name: Install firewalld
+  yum:
+    name: firewalld
+    state: present
+
+- name: Enable and start firewalld
+  systemd:
+    name: firewalld
+    enabled: yes
+    state: started
+
+- name: Open ports
+  firewalld:
+    port: "{{ item }}/tcp"
+    permanent: yes
+    state: enabled
+  loop:
+    - 80
+    - 443
+    - 8080
+
+- name: Reload firewall
+  command: firewall-cmd --reload
